@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Страхування Polis24.in.ua</title>
+
+    {% load static %}
+
+    <meta name="description" content="Страхування Polis24.in.ua – зручні та надійні послуги страхування для вас і вашої родини">
+    <meta name="keywords" content="страхування, автоцивілка, оранта, зелена карта, страхування життя, онлайн страхування">
+    <meta property="og:title" content="Страхування Polis24.in.ua">
+    <meta property="og:description" content="Зручні та надійні послуги страхування онлайн">
+    <meta property="og:image" content="{% static 'images/myicon.ico' %}">
+
+    <!-- Preconnect for Faster Font Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload Fonts -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather+Sans:wght@400;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;700&display=swap" crossorigin="anonymous">
+
+    <!-- Google Fonts (Now with font-display: swap) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather+Sans:wght@400;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;700&display=swap" crossorigin="anonymous">
+
+    <!-- Стилі -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <!-- Іконка -->
+    <link rel="icon" href="{% static 'images/myicon.ico' %}" type="image/x-icon">
+
+  </head>
+  <body>
+    <div id="main">
+      <div id="app"></div>
+    </div>
+
+    <!-- Скрипти -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="{% static 'frontend/main.js' %}" defer></script>
+  </body>
+</html>

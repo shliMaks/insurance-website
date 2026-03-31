@@ -1,0 +1,1779 @@
+* {
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  color: #333;
+
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  
+  font-family: sans-serif;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+/* InsuranceItem */
+.insurance-item,
+.insurance-item-no-franchise,
+.insurance-item-checkout {
+  color: #000;
+
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: stretch;
+  overflow: hidden;
+
+  gap: 20px;
+}
+
+.insurance-item p {
+  background: transparent;
+}
+
+.insurance-item-checkout,
+.insurance-item-checkout-no-franchise {
+  width: 100%;
+  max-width: 600px;
+
+  border-radius: 8px;
+}
+
+.insurance-company-logo,
+.insurance-company-logo-no-franchise {
+  display: grid;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.insurance-company-logo-img,
+.insurance-company-logo-img-no-franchise,
+.insurance-company-checkout-logo-img {
+  width: 200px;
+  height: auto;
+}
+
+.insurance-gradient,
+.insurance-checkout-gradient {
+  overflow: hidden;
+
+  padding: 20px;
+
+  border: 3px solid #0056b3;
+
+  background: linear-gradient(
+    to right,
+    rgba(225, 225, 255, 1),
+    rgba(225, 255, 225, 1));
+}
+
+.insurance-gradient {
+  margin: 30px 150px;
+}
+
+.insurance-checkout-gradient {
+  width: 100%;
+  max-width: 600px;
+  
+  margin-top: 0;
+
+  border-radius: 8px;
+}
+
+.insurance-checkout-info,
+.insurance-checkout-info-no-franchise {
+  display: flex;
+
+  margin: auto;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.insurance-checkout-info-no-franchise {
+  justify-content: center;
+}
+
+.about-company, 
+.about-company-no-franchise {
+  display: grid;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.about-company p,
+.about-company-no-franchise p {
+  font-size: 1.0rem;
+  max-width: 350px;
+  margin: 0;
+}
+
+.radio-switch {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+}
+
+.radio-switch-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 350px;
+  gap: 5px;
+}
+
+.radio-switch label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-switch span {
+  background: transparent;
+}
+
+.chosen-franchise {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+}
+
+.chosen-franchise-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.franchise-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.franchise-choice {
+  font-size: 1.0rem;
+}
+
+.price,
+.checkout-price {
+  display: grid;
+
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+}
+
+.price-num {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.submit-button {
+  background-color: #3EB2FD;
+  background-image: linear-gradient(1deg, #4F58FD, #149BF3 99%);
+  background-size: calc(100% + 20px) calc(100% + 20px);
+  color: #FFFFFF;
+
+  border-radius: 100px;
+  border-width: 0;
+
+  align-items: center;
+  justify-content: center;
+  
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.0rem;
+  
+  line-height: 1.5;
+  padding: 6px 20px;
+  
+  transition: background-color .2s,background-position .2s;
+}
+
+.submit-button:active,
+.submit-button:focus {
+  outline: none;
+}
+
+.submit-button:hover {
+  background-position: -20px -20px;
+}
+
+.submit-button:focus:not(:active) {
+  box-shadow: rgba(40, 170, 255, 0.25) 0 0 0 .125em;
+}
+
+.insurance-button {
+  padding: 6px 10px;
+}
+
+
+/* Radio button */
+.radio-container {
+  display: flex;
+  gap: 15px;
+}
+
+.custom-radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #3498db;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.custom-radio input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  position: absolute;
+  outline: none;
+}
+
+.custom-radio input:checked::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #3498db;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.custom-radio:hover {
+  border-color: #2980b9;
+}
+
+
+/* Header ----------------------------------------------------*/
+.header {
+  font-family: 'Merriweather', sans-serif;
+
+  background-color: #ffffff; /* White */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 150px;
+}
+
+.header-logo a {
+  font-size: 2.3rem;
+  font-weight: bold;
+  color: #1e3a8a; /* Darker Blue */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.header-logo {
+  padding: 20px 0;
+}
+
+.header-logo a:hover {
+  color: #0056B3; /* Lighter Blue */
+}
+
+.header-nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header-nav-link {
+  font-size: 1.3rem;
+  color: #374151; /* Neutral Gray */
+  text-decoration: none;
+  padding: calc((84px - 1.3rem)/2) 15px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header-nav-link:hover {
+  background-color: #e0f2fe; /* Light Blue Background */
+  color: #1e40af; /* Blue */
+}
+
+.header-active {
+  background-color: #0056B3; /* Lighter Blue */
+  color: white;
+}
+
+.header-contact {
+  font-family: sans-serif;
+  text-align: right;
+}
+
+.header-contact p {
+  margin: 0;
+}
+
+.header-contact-link {
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: 'Merriweather';
+  text-decoration: none;
+  color: #1e3a8a;
+  transition: color 0.3s ease;
+}
+
+.header-contact-link:hover {
+  color: #0056B3; /* Lighter Blue */
+}
+
+
+
+/* Service Card */
+.services-container-wrapper {
+  padding: 0 150px;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+  max-width: 1500px;
+  padding: 60px 0;
+  margin: 0 auto;
+
+  background-color: #fff;
+}
+
+.service-card {
+  font-family: 'Merriweather', sans-serif;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  max-width: 100%;
+  min-width: 250px;
+  padding: 20px;
+}
+
+.service-card a {
+  text-decoration: none;
+}
+
+.service-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.service-icon:hover {
+  transform: scale(1.1);
+}
+
+.service-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #333;
+  margin: 10px 0;
+  transition: letter-spacing 0.2s ease-in-out;
+  transform-origin: center;
+}
+
+.service-title:hover {
+  letter-spacing: 0.5px;
+}
+
+.service-title-underline {
+  width: 100%;
+  height: 2px;
+  background-color: #e0e0e0;
+  margin: 6px auto;
+}
+
+.service-description {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 10px;
+}
+
+
+
+/* Main Content -----------------------------------------*/
+.home-page {
+  flex: 1;
+  background-color: white;
+}
+
+.main-content-image {
+  position: relative;
+}
+
+.main-text {
+  font-family: 'Merriweather', sans-serif;
+  color: #002060;
+
+  text-align: center;
+  width: 100%;
+  position: absolute;
+
+  margin: 0;
+  padding: 20px;
+
+  left: calc(30% + 30px);
+  transform: translate(-50%, 0);
+}
+
+.main-text-h {
+  font-size: 3.0rem;
+  top: calc(35% - 3.0rem - 20px);
+}
+
+.main-text-p {
+  font-size: 1.8rem;
+  color: #f0f0f0;
+  top: calc(55% - 1.8rem - 20px);
+  max-width: 600px;
+}
+
+.main-responsive-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.main-image {
+  position: relative;
+  text-align: center;
+}
+
+
+
+/* Forms -------------------------------------------------*/
+.main-content-form {
+  display: flex;
+  flex-wrap: wrap;
+  
+  gap: 20px;
+  padding: 40px 150px;
+
+  justify-content: center;
+  width: 100%;
+}
+
+.main-content-form select {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  transition: border 0.3s;
+}
+
+.main-content-form select:focus {
+  border-color: #0056b3;
+}
+
+.main-content-form-button {
+  font-size: 1.2rem;
+  font-weight: bold;
+
+  flex: 1;
+
+  color: white;
+  background-color: #0056b3;
+
+  padding: 10px;
+
+  min-width: 230px;
+  min-height: 65px;
+
+  cursor: pointer;
+  border: none;
+
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.main-content-form-button:hover {
+  background-color: #003a80;
+  transform: scale(1.02);
+}
+
+.form-label {
+  font-size: 1rem;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: center;
+
+  background-color: #f0f0f0;
+
+  margin: 0;
+  padding: 5px 10px 10px 10px;
+
+  min-width: 240px;
+  min-height: 60px;
+}
+
+.form-label-text {
+  margin-bottom: 5px;
+}
+
+.form-checkbox {
+  min-width: 30px;
+  min-height: 30px;
+  max-width: 30px;
+  max-height: 30px;
+  
+  margin: 10px auto 5px auto;
+}
+
+.form-checkbox-label {
+  min-width: 90px;
+  max-width: 120px;
+}
+
+.form-checkbox:checked {
+  accent-color: #0056b3;
+}
+
+.form-buttons-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ultra-long-checkbox {
+  min-width: 200px;
+  max-width: 250px;
+}
+
+.ultra-long-input {
+  min-width: 320px;
+}
+
+.long-checkbox {
+  min-width: 180px;
+  max-width: 230px;
+}
+
+.mid-checkbox {
+  min-width: 120px;
+  max-width: 180px;
+}
+
+
+
+/* Footer ------------------------------------------------- */
+.footer {
+  font-family: 'Merriweather', sans-serif;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #1a1a2e;
+  color: #fff;
+  padding: 30px 150px;
+}
+
+.footer-column {
+  flex: 0 1 auto;
+  min-width: 250px;
+  max-width: 380px;
+}
+
+.footer-column p {
+  margin: 10px 0;
+}
+
+.footer-pages {
+  text-align: left;
+}
+
+.footer-icons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 15px
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.footer-icon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-title {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #f9f9f9;
+  margin-bottom: 20px;
+}
+
+.footer p,
+.footer span {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #c4c4c4;
+  margin-bottom: 10px;
+}
+
+.footer-contact span {
+  display: block;
+}
+
+.footer-divider {
+  border-top: 2px solid #007bff; /* Blue line */
+  margin: 15px 0;
+}
+
+.footer-icon:hover {
+  transform: scale(1.1);
+}
+
+.footer-links a:hover {
+  color: #d4c8ff;
+}
+
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #8a7fe5;
+  font-size: 1.1rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px; /* Spacing between text and underline */
+}
+
+.footer-links li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%; /* Start fully visible */
+  height: 1px; /* Thickness of the underline */
+  background-color: #8a7fe5; /* Same color as the text */
+  transition: background-color 0.3s ease; /* Only change color on hover */
+}
+
+.footer-links a:hover {
+  color: #6d60d9; /* Change text color on hover */
+}
+
+/* Footer bottom */
+.footer-bottom {
+  background-color: #121212;
+  color: #ccc;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 0.9rem;
+}
+
+/* Footer Line */
+.footer-line {
+  font-size: 0.9rem;
+
+  color: white;
+  background-color: #f0f0f0;
+  
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  text-align: center;
+  
+  margin-top: auto;
+  padding: 10px;
+  gap: 20px;
+}
+
+.footer-line-icons {
+  background-color: #fff;
+  
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  overflow: hidden;
+  padding: 0 20px;
+  gap: 30px;
+  width: 100%;
+}
+
+.footer-line-icon {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  width: 60px;
+  height: 45px;
+
+  transition: background-image 0.3s ease, transform 0.3s ease;
+}
+
+.footer-line-icon:hover {
+  transform: scale(1.1);
+}
+
+
+
+/* Auto-insurance */
+.main-texts {
+  font-family: 'Merriweather', sans-serif;
+  display: flex;
+  flex-wrap: wrap; 
+  padding: 20px 150px;
+  gap: 0;
+}
+
+.main-texts-top-padding {
+  padding-top: 40px;
+}
+
+.insurance-info-container {
+  box-sizing: content-box;
+  flex: 1 1 300px;
+  max-width: 50%;
+  padding: 0 25px;
+  margin-bottom: 30px;
+}
+
+.insurance-info-container:nth-child(3) {
+  width: 100%;
+}
+
+.main-text-photo-container {
+  position: relative;
+}
+
+.main-text-photo {
+  max-width: 100%;
+  height: auto;
+}
+
+.insurance-info-title {
+  color: black;
+  font-weight: normal;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  padding: 0 2px;
+  text-align: left;
+}
+
+.insurance-info-description {
+  color: #333;
+  text-align: justify;
+  font-size: 1.0rem;
+  font-weight: normal;
+  padding: 0 2px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.insurance-info-description ul {
+  margin: 10px 0;
+}
+
+.insurance-info-details {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  color: #8a8a8a;
+  font-size: 0.9rem;
+  padding: 0 2px;
+}
+
+.insurance-info-date {
+  font-family: 'Merriweather', sans-serif;
+  font-size: 1.1rem;
+  color: #3EB2FD;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.insurance-info-text-creator {
+  font-style: italic;
+  color: #8a8a8a;
+  margin: 15px 0;
+}
+
+
+.insurance-info-current-sums-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.insurance-info-current-sums-list {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.insurance-info-current-sum {
+  margin-bottom: 5px;
+  font-size: 1rem;
+  color: #0056b3;
+}
+
+.insurance-info-parameters-title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.insurance-info-parameters-list {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.insurance-info-parameter {
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+}
+
+.insurance-info-note {
+  margin-top: 15px;
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.insurance-info-highlight {
+  color: #002060;
+  font-weight: bold;
+}
+
+.insurance-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  max-width: 770px;
+
+  padding: 20px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.insurance-choice {
+  font-size: 1.5rem;
+  background-color: #fff;
+  color: black;
+
+  border: 3px solid #ccc;
+
+  padding: 15px;
+  
+  min-width: 320px;
+  max-width: 370px;
+  width: 100%;
+  
+  text-align: start;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.insurance-choice:hover {
+  background-color: #ddd;
+  transform: scale(1.05);
+}
+
+.insurance-choice-text {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: black;
+
+  margin: 5px 5px 5px 0;
+}
+
+
+
+/* CheckOutOne */
+.checkout-content {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.min-height-content {
+  min-height: calc(100vh - 195px);
+}
+
+.checkout-form-container {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px 4px rgba(0, 0, 0, 0.1);
+}            
+
+.checkout-form-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.checkout-form-container-multiple {
+  padding: 30px;
+  margin: 0;
+}
+
+.checkout-form-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.checkout-form-group {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkout-form-label {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.checkout-form-input {
+  font-size: 0.9rem;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkout-form-input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.checkout-form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn {
+  min-width: 120px;
+}
+
+.checkout-btn {
+  font-size: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ---------------------------------- */
+.insurance-padd {
+  padding: 0 20px;
+}
+
+.no-margin-first-child > :first-child {
+  margin-top: 10px;
+}
+
+.insurance-checkout-padd {
+  padding: 10px 20px;
+}
+
+.btn-padd {
+  padding: 20px 20px 30px 20px
+}
+
+.error-message {
+  color: #d9534f;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: bold;
+  display: block;
+}
+
+.do-not-show {
+  display: none;
+}
+
+.width600 {
+  width: 600px;
+  margin: 0;
+  border-radius: 8px; 
+  padding: 40px 0;
+}
+
+.checkout-padd {
+  padding-top: 5px
+}
+
+.no-left-padding > :first-child {
+  padding-left: 0;
+}
+
+.no-right-padding > :last-child {
+  padding-right: 0;
+}
+
+.no-left-padding-texts > :first-child {
+  padding-left: 0;
+}
+
+.no-right-padding-texts > :last-child {
+  padding-right: 0;
+}
+
+
+
+/* Адаптивність */
+@media (max-width: 1750px) {
+  .header-contact-link {
+    font-size: 1.6rem;
+  }
+
+  .header-logo a {
+    font-size: 2.1rem;
+  }
+
+  .header-nav-link {
+    font-size: 1.1rem;
+    padding: calc((84px - 1.3rem)/2) 12px;
+  }
+}
+
+@media (max-width: 1536px) {
+  .header-container,
+  .footer,
+  .services-container-wrapper,
+  .main-content-form,
+  .main-texts {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+
+  .insurance-gradient {
+    margin-left: 100px;
+    margin-right: 100px;
+  }
+
+  .about-company p {
+    max-width: 250px;
+  }
+
+  .insurance-info-title {
+    font-size: 1.5rem;
+  }
+
+  .header-logo a {
+    font-size: 2rem;
+  }
+
+  .header-logo {
+    padding: 15px 0;
+  }
+
+  .header-nav-link {
+    font-size: 1.0rem;
+    padding: 25px 12px;
+  }
+
+  .header-contact-link {
+    font-size: 1.4rem;
+  }  
+
+  .footer p,
+  .footer span {
+    font-size: 1.0rem;
+  }
+
+  .footer-title {
+    font-size: 1.6rem;
+  }
+
+  .footer-column {
+    max-width: 360px;
+  }
+
+  .services-container {
+    gap: 30px;
+    max-width: 1240px;
+  }
+  
+  .service-card {
+    min-width: 150px;
+  }
+
+  .service-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .service-description {
+    font-size: 1.0rem;
+  }
+
+  .service-title {
+    font-size: 1.4rem;
+  }  
+}
+
+@media (max-width: 1400px) {
+  .main-text-h {
+    font-size: 3.0rem;
+    top: calc(35% - 3.0rem - 20px);
+  }
+
+  .main-text-p {
+    font-size: 1.6rem;
+    top: calc(55% - 1.6rem - 20px);
+  }
+
+  .header-nav-link {
+    padding: calc(25px + 0.2rem) 10px;
+  }
+
+  .header-nav-item a {
+    font-size: 0.8rem;
+  }
+
+  .header-logo a {
+    font-size: 1.8rem;
+  }
+
+  .header-contact a {
+    font-size: 0.9rem;
+  }
+  
+  .footer-pages {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-text-h {
+    font-size: 2.6rem;
+    top: calc(35% - 2.6rem - 20px);
+  }
+
+  .main-text-p {
+    font-size: 1.3rem;
+    top: calc(55% - 1.3rem - 20px);
+  }
+
+  .footer-banks {
+    display: none;
+  }
+
+  .main-texts {
+    margin: 0;
+  }
+
+  .no-left-padding-texts > :last-child {
+    padding-left: 0;
+    padding-right: 20px;
+  }
+
+  .no-right-padding-texts > :nth-child(2) {
+    padding-right: 0;
+  }
+
+  .insurance-info-container {
+    flex: 1 1 350px;
+  }
+
+  .main-texts > :last-child {
+    max-width: calc(50% - 20px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .insurance-info-container {
+    padding: 0 20px;
+  }
+
+  .service-title {
+    font-size: 1.2rem;
+  }
+
+  .header-contact {
+    display: none;
+  }
+
+}
+
+@media (max-width: 1000px) {
+  .services-container {
+   gap: 20px;
+  }
+
+  .header-container,
+  .footer,
+  .services-container-wrapper,
+  .main-content-form,
+  .main-texts {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .insurance-gradient {
+    margin-left: 50px;
+    margin-right: 50px;
+  }
+
+  .insurance-info-container {
+    flex: 1 1 300px;
+  }
+
+  .main-text-h {
+    font-size: 2.2rem;
+    top: calc(35% - 2.2rem - 20px);
+  }
+
+  .main-text-p {
+    font-size: 1.1rem;
+    top: calc(55% - 1.1rem - 20px);
+    max-width: 500px;
+  }
+
+  .service-card {
+    padding: 15px;
+  }
+
+  .header-logo a {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 826px) {
+  .about-company {
+    display: none;
+  }
+
+  .about-company-no-franchise p {
+    max-width: 300px;
+    font-size: 0.9rem;
+  }
+
+  .radio-switch-content {
+    width: 285px;
+  }
+
+  .main-text-h {
+    font-size: 2.0rem;
+    top: calc(35% - 2.0rem - 20px);
+  }
+
+  .main-text-p {
+    font-size: 1.0rem;
+    top: calc(55% - 1.0rem - 20px);
+  }
+
+  .services-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-title {
+    font-size: 1.2rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+  }
+
+  .service-title {
+    font-size: 1.4rem;
+  }
+
+  .service-description {
+    font-size: 1.0rem;
+  }
+
+  .header-nav-item a {
+    padding: calc(25px + 0.3rem) 5px;
+    font-size: 0.7rem;
+  }
+
+  .footer p {
+    font-size: 0.8rem;
+  }
+
+  .footer-column {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-logo a {
+    font-size: 1.2rem;
+  }
+
+  .header-nav-item a {
+    padding: calc(25px + 0.35rem) 5px;
+    font-size: 0.65rem;
+  }
+
+  .main-text-h {
+    font-size: 1.6rem;
+    top: calc(35% - 1.6rem - 20px);
+  }
+  
+  .main-text-p {
+    font-size: 0.8rem;
+    top: calc(55% - 0.8rem - 20px);
+    max-width: 400px;
+  }
+
+  .about-company-no-franchise p {
+    font-size: 0.75rem;
+  }
+
+  .main-texts {
+    display: block;
+  }
+
+  .insurance-info-container {
+    max-width: 100%;
+    margin-bottom: 50px;
+    padding: 0px;
+  }
+
+  .insurance-item-no-franchise,
+  .insurance-item {
+    justify-content: space-between;
+  }  
+
+  .radio-switch-content {
+    width: 100%;
+  }
+
+  .main-texts > :last-child {
+    max-width: 100%;
+  }
+
+  .footer-map {
+    display: none;
+  }
+
+  .footer {
+    display: grid;
+    justify-content: unset;
+  }
+
+  .footer-icons {
+    display: grid;
+    justify-content: end;
+  }
+
+  .footer-block {
+    max-width: 280px;
+  }
+
+  .footer-column {
+    max-width: none;
+    display: grid;
+    grid-auto-flow: column;
+  }
+
+  .footer-pages {
+    display: none;
+  }
+
+  .footer-line-icons {
+    padding: 0 40px;
+  }
+
+}
+
+@media (max-width: 670px) {
+  .header-logo a {
+    font-size: 1.6rem;
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  .header-contact {
+    display: block;
+  }
+
+  .about-company-no-franchise {
+    display: none;
+  }
+
+  .footer-title {
+    font-size: 1.0rem;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+  }
+
+  .footer p {
+    font-size: 0.7rem;
+  }
+
+  .footer span {
+    font-size: 0.7rem;
+  }
+
+  .franchise-choice,
+  .franchise-text {
+    font-size: 0.8rem;
+  }
+
+  .insurance-item {
+    gap: 0;
+  }
+}
+
+@media (max-width: 588px) {
+  .main-responsive-image {
+    display: none;
+  }
+
+  .price-num {
+    font-size: 1.3rem;
+  }
+
+  .main-text {
+    position: static;
+    transform: translate(0, 0);
+  }
+
+  .main-text-h {
+    font-size: 2.3rem;
+    padding: 20px 30px;
+  }
+
+  .main-text-p {
+    color: #002060;
+    padding: 0 30px 30px 30px;
+    max-width:none;
+  }
+
+  .header-container {
+    background-color: #1E3A8A;
+  }
+
+  .header-logo a,
+  .header-contact p a {
+    color: white;
+  }
+
+  .header-container,
+  .footer,
+  .services-container-wrapper,
+  .main-content-form,
+  .main-texts {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .insurance-gradient {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+
+  .insurance-company-logo {
+    display: none;
+  }
+
+  .insurance-item {
+    justify-content: space-between;
+
+    background-position: calc(50%) center;
+    background-repeat: no-repeat;
+    background-size: auto 100px;
+  }
+
+  .chosen-franchise-text {
+    font-size: 0.9rem;
+  }
+
+  .radio-switch-content {
+    width: 200px;
+  }
+
+  .insurance-item p,
+  .radio-switch span {
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+}
+
+@media (max-width: 520px) {
+  .insurance-item {
+    background-size: auto 70px;
+  }
+
+  .header-logo a {
+    font-size: 1.4rem;
+  }
+
+  .main-text-h {
+    font-size: 2.0rem;
+  }
+
+  .franchise-text {
+    font-size: 0.9rem;
+  }
+
+  .franchise-choice {
+    font-size: 0.8rem;
+  }
+
+  .insurance-gradient,
+  .insurance-checkout-gradient {
+    padding: 10px;
+  }
+
+  .form-label-text, 
+  .form-label,
+  .main-content-form select, {
+    font-size: 0.8rem;
+  }
+
+  .main-content-form-button {
+    font-size: 1.0rem;
+  }
+  
+  .services-container {
+    grid-template-columns: repeat(1, 1fr);
+    justify-items: center;
+  }
+  
+  .service-card {
+    max-width: 300px;
+  }
+
+  .service-icon {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 470px) {
+  .checkout-form-row {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .checkout-form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+
+  .main-text-h {
+    font-size: 1.8rem;
+  }
+
+  .insurance-button {
+    padding: 3px 10px;
+  }
+
+  .btn {
+    min-width: 100px;
+  }
+
+  .insurance-info-description {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .insurance-info-date,
+  .insurance-info-text-creator {
+    font-size: 0.8rem;
+  }
+
+  .insurance-info-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .insurance-info-details p {
+    margin: 7px 0;
+  }
+
+  .footer-block {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 420px) {
+  .insurance-item {
+    background-size: auto 50px;
+    background-position: calc(50%) center;
+  }
+
+  .insurance-company-logo-img-no-franchise {
+    width: 150px;
+  }
+
+  .insurance-company-checkout-logo-img {
+    width: 145px;
+  }
+
+  .insurance-item-checkout {
+    gap: 10px;
+  }
+
+  .main-text-h {
+    font-size: 1.6rem;
+  }
+
+  .radio-switch-content {
+    gap: 2px;
+    width: 150px;
+  }
+
+  .franchise-text {
+    font-size: 0.8rem;
+  }
+
+  .franchise-choice {
+    font-size: 0.7rem;
+  }
+
+  .price-num p {
+    margin: 5px 0;
+  }
+
+  .insurance-button {
+    padding: 3px 10px;
+    font-size: 0.8rem;
+  }
+
+  .insurance-gradient {
+    margin-bottom: 15px;
+  }
+
+  .header-contact {
+    display: none;
+  }
+
+  .ultra-long-input {
+    min-width: 240px;
+  }
+  
+}
+
+@media (max-width: 360px) {
+  .logo {
+    display: block;
+  }
+
+  .insurance-item {
+    background-position: calc(50%) center;
+    background-size: auto 40px;
+  }
+
+  .chosen-franchise-text {
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  .price-num {
+    font-size: 1.0rem;
+  }
+
+  .insurance-company-checkout-logo-img {
+    width: 120px;
+  }
+
+  .insurance-company-logo-img-no-franchise {
+    width: 120px;
+  }
+
+  .main-text-h {
+    font-size: 1.4rem;
+  }
+
+  .main-text-p {
+    font-size: 0.9rem;
+  }
+
+  .insurance-choice {
+    font-size: 1.0rem;
+    min-width: 280px;
+  }
+
+  .insurance-choice-text {
+    font-size: 0.8rem;
+  }
+
+  .footer-block {
+    max-width: 200px;
+  }
+
+  .radio-switch-content {
+    width: 120px;
+  }
+}
+
+-webkit-text-size-adjust: 100%;
